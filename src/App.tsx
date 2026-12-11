@@ -50,7 +50,7 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
 function Brand({ inverse = false }: { inverse?: boolean }) {
   return <button className="brand" onClick={() => navigateTo("home")} aria-label="Go to homepage">
     <span className={inverse ? "brand-mark inverse" : "brand-mark"}>A</span>
-    <span><b className={inverse ? "text-white" : ""}>AURUM</b><small>FINE JEWELS</small></span>
+    <span><b className={inverse ? "text-white" : ""}>YOUR BRAND</b><small>FINE JEWELS</small></span>
   </button>;
 }
 
@@ -150,7 +150,7 @@ function HomePage() {
       <div className="bridal-content"><span>THE BRIDAL ATELIER</span><h2>For the day<br />you’ll remember <em>forever</em></h2><p>Personalised bridal consultations and heirloom pieces, designed around your story.</p><div><button className="btn gold">Explore bridal</button><button className="btn outline-light" onClick={() => navigateTo("contact")}>Book a consultation</button></div></div>
     </section>
     <section className="trust-section shell">
-      <SectionTitle eyebrow="The Aurum promise" title="Jewellery you can trust" />
+      <SectionTitle eyebrow="The [brand] promise" title="Jewellery you can trust" />
       <div className="trust-grid">
         <div><Icon name="shield" size={28} /><h3>Certified purity</h3><p>Every gold piece is BIS hallmarked and independently verified.</p></div>
         <div><Icon name="diamond" size={28} /><h3>Master craftsmanship</h3><p>Made by skilled artisans who carry generations of knowledge.</p></div>
@@ -162,7 +162,7 @@ function HomePage() {
       <div className="testimonial-image"><img src="https://images.unsplash.com/photo-1595150358733-9a8610849a88?auto=format&fit=crop&w=1000&q=85" alt="Indian jewellery artisan at work" /></div>
       <div className="testimonial-copy"><span>STORIES FROM OUR COMMUNITY</span><div className="quote">“</div><blockquote>[Editable customer testimonial placeholder. Add an authentic verified customer story here.]</blockquote><p>— [Customer name], [City]</p><div className="dots"><i></i><i></i><i></i></div></div>
     </section>
-    <section className="instagram section shell"><SectionTitle eyebrow="@yourbrandhandle" title="The world of Aurum" copy="Follow our journey from the artisan’s bench to your most cherished moments." /><div>{categories.slice(0, 5).map((category) => <img key={category.name} src={category.image} alt="" />)}</div></section>
+    <section className="instagram section shell"><SectionTitle eyebrow="@yourbrandhandle" title="The world of [your brand]" copy="Follow our journey from the artisan’s bench to your most cherished moments." /><div>{categories.slice(0, 5).map((category) => <img key={category.name} src={category.image} alt="" />)}</div></section>
     <Newsletter />
   </main>;
 }
@@ -204,7 +204,7 @@ function ProductPage() {
 
 function AboutPage() {
   return <main>
-    <div className="about-hero"><img src="/assets/jewellery-hero.png" alt="Aurum fine jewellery" /><div><span>OUR STORY</span><h1>Made with patience.<br /><em>Worn with meaning.</em></h1></div></div>
+    <div className="about-hero"><img src="/assets/jewellery-hero.png" alt="Fine jewellery campaign" /><div><span>OUR STORY</span><h1>Made with patience.<br /><em>Worn with meaning.</em></h1></div></div>
     <section className="story-intro shell"><span>[ESTABLISHED YEAR]</span><h2>We believe the finest jewellery holds more than beauty. It holds memory.</h2><p>[Editable brand introduction] Share the story of your family jewellery business, your values, and the community you serve. This space is intentionally ready for your authentic story.</p></section>
     <section className="story-grid"><img src="https://images.unsplash.com/photo-1577702312706-e23ff063064f?auto=format&fit=crop&w=1200&q=85" alt="Jewellery craftsmanship" /><div><span>OUR CRAFT</span><h2>Human hands.<br />Timeless skill.</h2><p>Every piece passes through the hands of experienced artisans, from the first sketch to final polish. Traditional techniques meet exacting modern standards.</p><div className="story-stat"><b>[—]</b><span>master artisans</span><b>[—]</b><span>quality checks</span></div></div></section>
     <section className="values shell"><SectionTitle eyebrow="What guides us" title="Built on enduring values" /><div><article><b>01</b><h3>Authenticity</h3><p>Honest materials, certified purity and transparent guidance.</p></article><article><b>02</b><h3>Craftsmanship</h3><p>Respect for traditional skill and uncompromising attention to detail.</p></article><article><b>03</b><h3>Relationships</h3><p>Service that continues long after a piece leaves our atelier.</p></article></div></section>
@@ -233,6 +233,6 @@ function RatesPage() {
 export default function App() {
   const [page, setPage] = useState<Page>("home");
   globalNavigate = (next) => { setPage(next); window.scrollTo({ top: 0, behavior: "smooth" }); };
-  useEffect(() => { document.title = "Aurum Fine Jewels — Premium Indian Jewellery"; }, []);
+  useEffect(() => { document.title = "[Business Name] — Premium Indian Jewellery"; }, []);
   return <div><Header current={page} />{page === "home" && <HomePage />}{page === "gold" && <ListingPage type="gold" />}{page === "silver" && <ListingPage type="silver" />}{page === "product" && <ProductPage />}{page === "about" && <AboutPage />}{page === "contact" && <ContactPage />}{page === "rates" && <RatesPage />}<Footer /><a className="floating-wa" href="#contact" onClick={(e) => { e.preventDefault(); navigateTo("contact"); }} aria-label="Contact us on WhatsApp"><Icon name="whatsapp" /></a></div>;
 }
